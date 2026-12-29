@@ -48,10 +48,6 @@ The analysis applies statistical techniques in R to examine trends, regional dif
 - `reports/`: Research reports
 - `docs/`: Methodology, data dictionary and limitations
 
-## Research Status
-
-Project setup and data preparation in progress.
-
 ## Reproducibility
 
 All original data sources, data transformations, analytical scripts and methodological decisions will be documented to support reproducibility.
