@@ -1,0 +1,28 @@
+country,iso2c,iso3c,year,status,lastupdated,youth_unemp_1524,gdp_growth,region,capital,longitude,latitude,income,lending
+Kenya,KE,KEN,2015,,2026-12-16,7.299,4.96772112759767,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2016,,2026-12-16,7.333,4.21351706814744,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2017,,2026-12-16,9.097,3.83795817364721,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2018,,2026-12-16,10.818,5.64794640709219,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2019,,2026-12-16,12.547,5.11415885767801,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2020,,2026-12-16,13.619,-0.272766327438816,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2021,,2026-12-16,12.232,7.59048947333467,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2022,,2026-12-16,15.488,4.85998104287999,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Kenya,KE,KEN,2023,,2026-12-16,15.164,5.71999241214208,Sub-Saharan Africa,Nairobi,36.8126,-1.27975,Lower middle income,Blend
+Nigeria,NG,NGA,2015,,2026-12-16,8.457,2.65269329541779,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2016,,2026-12-16,9.1,-1.61686894903467,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2017,,2026-12-16,9.707,0.805886619091581,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2018,,2026-12-16,10.138,1.92275734199798,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2019,,2026-12-16,10.418,2.20842927835211,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2020,,2026-12-16,10.842,-6.36889840468527,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2021,,2026-12-16,8.991,1.109252540249,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2022,,2026-12-16,6.024,4.31882949157136,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+Nigeria,NG,NGA,2023,,2026-12-16,5.131,3.3159036811381,Sub-Saharan Africa,Abuja,7.48906,9.05804,Lower middle income,Blend
+South Africa,ZA,ZAF,2015,,2026-12-16,50.115,1.32186223678232,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2016,,2026-12-16,53.452,0.664552307858088,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2017,,2026-12-16,53.396,1.15794695181739,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2018,,2026-12-16,53.634,1.55678384721669,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2019,,2026-12-16,57.317,0.0613126059598699,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2020,,2026-12-16,59.607,-6.78301210335962,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2021,,2026-12-16,65.451,4.53309144704205,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2022,,2026-12-16,61.676,2.19486314352848,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
+South Africa,ZA,ZAF,2023,,2026-12-16,60.259,0.604036850819398,Sub-Saharan Africa,Pretoria,28.1871,-25.746,Upper middle income,IBRD
