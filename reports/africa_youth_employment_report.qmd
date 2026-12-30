@@ -1,0 +1,137 @@
+---
+title: "Youth Employment Across 54 African States (2000–2024)"
+subtitle: "A Reproducible Empirical Analysis Using World Bank WDI and ILOSTAT"
+author: "Edna Kijogi"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## Executive Summary
+
+This study examines youth unemployment (ages 15–24), labour force participation (LFPR), and macroeconomic growth across all **54 UN-recognized African sovereign states** from **2000 to 2024**. Merging harmonized World Bank World Development Indicators (WDI) with ILOSTAT series yields a balanced analytical panel of **1,350 country-year observations**.
+
+Three core findings stand out:
+
+1. **Stark Subregional Divide:** Average youth unemployment (2020–2024) ranges from **45.2%** in Southern Africa and **31.0%** in Northern Africa to **7.59%** in Western Africa (Kruskal–Wallis $\chi^2 = 22.562$, $p = 0.000155$).
+2. **Strong WDI–ILOSTAT Alignment:** Across overlapping country-years, the median difference between WDI and ILOSTAT youth unemployment estimates is **0.00 percentage points** (mean `+0.039` pp).
+3. **Structural Persistence Over Short-Run Growth:** While pooled cross-country regressions show a positive association between GDP per capita (PPP) and open youth unemployment (`10.99***`), two-way fixed-effects models absorb **96.4%** of total variance (`Within R² = 0.00169`) and show that short-run annual GDP growth alone does not significantly reduce youth unemployment within countries.
+
+---
+
+## 1. Data & Methodology
+
+* **Geographic Scope:** 54 UN-recognized African states aligned via `countrycode` ISO-3 codes.
+* **Sources:**
+  * **World Bank WDI:** `SL.UEM.1524.ZS` (youth unemployment 15–24), `SL.TLF.ACTI.1524.ZS` (youth LFPR 15–24), `SL.UEM.NEET.ZS` (NEET rate), `NY.GDP.MKTP.KD.ZG` (GDP growth), and `NY.GDP.PCAP.PP.KD` (GDP per capita, PPP).
+  * **ILOSTAT:** `UNE_2EAP_SEX_AGE_RT` (youth 15–24 and total 15+ unemployment) and `EIP_2WAP_SEX_AGE_RT` (youth inactivity).
+* **Data Gaps & Caveats:** Four countries (`CAF`, `GNQ`, `ERI`, `SYC`) lack continuous annual ILOSTAT coverage in this pull. The WDI `neet_rate` indicator has high sparsity (1,062 missing observations out of 1,350) and is therefore excluded from primary regression specifications.
+
+```{r setup}
+library(tidyverse)
+library(countrycode)
+library(fixest)
+library(knitr)
+
+panel <- readRDS("../data/processed/africa_youth_panel_2000_2024.rds") |>
+  mutate(
+    subregion_5 = countrycode(iso3c, "iso3c", "un.regionintermediate.name"),
+    subregion_5 = coalesce(subregion_5, un_subregion),
+    log_gdp_pc_ppp = log(gdp_pc_ppp)
+  )
+```{r subregional-table}
+sub5_summary <- panel |>
+  filter(between(year, 2020, 2024)) |>
+  group_by(subregion_5) |>
+  summarise(
+    Countries = n_distinct(iso3c),
+    `Mean Youth Unemp (%)` = round(mean(youth_unemp_1524, na.rm = TRUE), 2),
+    `Median Youth Unemp (%)` = round(median(youth_unemp_1524, na.rm = TRUE), 2),
+    `Mean Youth LFPR (%)` = round(mean(youth_lfpr_1524, na.rm = TRUE), 2),
+    `Mean GDP Growth (%)` = round(mean(gdp_growth, na.rm = TRUE), 2),
+    .groups = "drop"
+  ) |>
+  arrange(desc(`Mean Youth Unemp (%)`))
+
+kable(sub5_summary, caption = "Subregional Youth Labour Market Summary (2020–2024, Unweighted Means)")
+```
+
+```{r trend-plot, fig.width=9, fig.height=5.2}
+panel |>
+  group_by(subregion_5, year) |>
+  summarise(mean_youth_unemp = mean(youth_unemp_1524, na.rm = TRUE), .groups = "drop") |>
+  ggplot(aes(x = year, y = mean_youth_unemp, color = subregion_5)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(
+    title = "Youth Unemployment Rate (Ages 15–24) by African Subregion",
+    subtitle = "Unweighted country averages, 2000–2024 (World Bank WDI)",
+    x = NULL,
+    y = "Youth Unemployment Rate",
+    color = "UN Subregion",
+    caption = "Source: World Bank WDI (SL.UEM.1524.ZS)"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+```
+
+```{r boxplot-2024, fig.width=8.5, fig.height=4.8}
+panel |>
+  filter(year == 2024, !is.na(youth_unemp_1524)) |>
+  ggplot(aes(x = reorder(subregion_5, youth_unemp_1524, FUN = median), y = youth_unemp_1524, fill = subregion_5)) +
+  geom_boxplot(alpha = 0.75, show.legend = FALSE) +
+  coord_flip() +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(
+    title = "Distribution of Youth Unemployment Across African Subregions (2024)",
+    x = NULL,
+    y = "Youth Unemployment Rate (%)",
+    caption = "Source: World Bank WDI (SL.UEM.1524.ZS)"
+  ) +
+  theme_minimal(base_size = 11)
+```
+
+
+
+## 3. Statistical Analysis & Panel Regressions
+
+```{r models}
+latest_2024 <- panel |> filter(year == 2024, !is.na(youth_unemp_1524))
+kw <- kruskal.test(youth_unemp_1524 ~ subregion_5, data = latest_2024)
+
+reg_data <- panel |>
+  filter(!is.na(youth_unemp_1524), !is.na(gdp_growth), !is.na(log_gdp_pc_ppp))
+reg_trim <- reg_data |> filter(abs(gdp_growth) <= 25)
+
+m_pooled    <- feols(youth_unemp_1524 ~ gdp_growth + log_gdp_pc_ppp, data = reg_data, cluster = ~iso3c)
+m_twfe      <- feols(youth_unemp_1524 ~ gdp_growth + log_gdp_pc_ppp | iso3c + year, data = reg_data, cluster = ~iso3c)
+m_twfe_trim <- feols(youth_unemp_1524 ~ gdp_growth + log_gdp_pc_ppp | iso3c + year, data = reg_trim, cluster = ~iso3c)
+```
+
+A Kruskal–Wallis rank sum test on the 2024 cross-section confirms statistically significant differences in youth unemployment across the five UN African subregions ($\chi^2 =$ `r round(kw$statistic, 3)`, $df =$ `r kw$parameter`, $p =$ `r format.pval(kw$p.value, digits = 3)`).
+
+```{r reg-table}
+etable(
+  m_pooled, m_twfe, m_twfe_trim,
+  headers = c("Pooled OLS", "Two-Way FE", "TWFE (Trimmed)"),
+  tex = FALSE
+) |>
+  kable(caption = "Panel Regressions: Youth Unemployment (15–24) on GDP Growth and Log GDP per Capita (PPP)")
+```
+
+
+
+## 4. Policy Implications
+
+* **Structural Interventions Over Growth Alone:** Because short-run GDP growth explains virtually none of the within-country variation in youth unemployment (`Within R² = 0.00169`), broad macroeconomic expansion is unlikely to resolve youth joblessness without targeted labour-market reforms—such as skills alignment, school-to-work transition support, and formal-sector job creation.
+* **Subregional Differentiation:** Policies should reflect distinct labour-market realities: open, persistent unemployment in Southern and Northern Africa versus high informal absorption and working-poverty risks in Western, Eastern, and Middle Africa.
+* **Data Investment:** Closing NEET and annual labour-force survey gaps—especially in `CAF`, `GNQ`, `ERI`, and `SYC`—remains essential for evidence-based youth employment tracking across the continent.

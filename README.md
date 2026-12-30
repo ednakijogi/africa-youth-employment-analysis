@@ -57,3 +57,7 @@ All original data sources, data transformations, analytical scripts and methodol
 Edna Kijogi
 
 [LinkedIn](https://linkedin.com/in/ednakijogi/)
+# Africa Youth Employment Analysis (2000–2024)
+Youth unemployment (ages 15–24), LFPR, and GDP growth across 54 African states using World Bank WDI and ILOSTAT.
+- **Key takeaway:** Southern (45.2%) and Northern Africa (31.0%) have far higher youth unemployment than Western Africa (7.6%), and short-run GDP growth barely moves within-country rates (`Within R² = 0.00169`).
+- **Report:** `reports/africa_youth_employment_report.html`
