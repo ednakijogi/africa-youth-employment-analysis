@@ -50,7 +50,7 @@ The analysis applies statistical techniques in R to examine trends, regional dif
 
 ## Reproducibility
 
-All original data sources, data transformations, analytical scripts and methodological decisions will be documented to support reproducibility.
+All original data sources, data transformations, analytical scripts and methodological decisions are documented to support reproducibility.
 
 ## Author
 
