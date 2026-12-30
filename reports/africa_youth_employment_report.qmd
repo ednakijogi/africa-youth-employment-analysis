@@ -102,7 +102,7 @@ panel |>
 
 
 
-## 3. Statistical Analysis & Panel Regressions
+## 2. Statistical Analysis & Panel Regressions
 
 ```{r models}
 latest_2024 <- panel |> filter(year == 2024, !is.na(youth_unemp_1524))
@@ -130,7 +130,7 @@ etable(
 
 
 
-## 4. Policy Implications
+## 3. Policy Implications
 
 * **Structural Interventions Over Growth Alone:** Because short-run GDP growth explains virtually none of the within-country variation in youth unemployment (`Within R² = 0.00169`), broad macroeconomic expansion is unlikely to resolve youth joblessness without targeted labour-market reforms—such as skills alignment, school-to-work transition support, and formal-sector job creation.
 * **Subregional Differentiation:** Policies should reflect distinct labour-market realities: open, persistent unemployment in Southern and Northern Africa versus high informal absorption and working-poverty risks in Western, Eastern, and Middle Africa.
